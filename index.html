@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Linkstamp: turn a link into a QR code</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <section class="intro">
+            <h1>Paste a link.<br>Get a QR code.</h1>
+            <p class="lede">Type or paste any web address. The code updates as you type, and you can save it as a PNG.</p>
+
+            <label class="field" for="url">Web address</label>
+            <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com/menu">
+            <p id="msg" class="msg" role="status"></p>
+
+            <div class="controls">
+                <fieldset>
+                    <legend>Ink colour</legend>
+                    <div class="swatches" id="colors">
+                        <button type="button" class="swatch is-on" data-color="#14120f" style="--c:#14120f" aria-label="Black"></button>
+                        <button type="button" class="swatch" data-color="#d6249f" style="--c:#d6249f" aria-label="Magenta"></button>
+                        <button type="button" class="swatch" data-color="#0b7a4b" style="--c:#0b7a4b" aria-label="Green"></button>
+                        <button type="button" class="swatch" data-color="#6a2be0" style="--c:#6a2be0" aria-label="Violet"></button>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Dot shape</legend>
+                    <div class="seg" id="shapes">
+                        <button type="button" class="is-on" data-shape="square" aria-pressed="true">Square</button>
+                        <button type="button" data-shape="round" aria-pressed="false">Round</button>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Cat mode</legend>
+                    <div class="cat-row">
+                        <button type="button" id="catToggle" class="cat-btn" aria-pressed="false">Cat mode: off</button>
+                        <button type="button" id="catNext" class="cat-btn" hidden>Another cat</button>
+                    </div>
+                </fieldset>
+            </div>
+        </section>
+
+        <section class="stage" aria-label="Your QR code">
+            <div class="ticket-wrap">
+                <img id="peekA" class="peek peek-a" alt="" hidden>
+                <img id="peekB" class="peek peek-b" alt="" hidden>
+
+                <div class="ticket">
+                    <canvas id="qr" width="1024" height="1024" aria-label="QR code" hidden></canvas>
+
+                    <div id="empty" class="empty">
+                        <img id="emptyCat" class="empty-cat" alt="" hidden>
+                        <span>Your code shows up here.</span>
+                    </div>
+
+                    <p id="caption" class="caption"></p>
+                </div>
+            </div>
+
+            <button id="save" class="save" type="button" disabled>
+                <svg class="paw" viewBox="0 0 100 100" aria-hidden="true">
+                    <ellipse cx="50" cy="66" rx="22" ry="18"/>
+                    <ellipse cx="22" cy="42" rx="9" ry="12"/>
+                    <ellipse cx="40" cy="26" rx="9" ry="12"/>
+                    <ellipse cx="60" cy="26" rx="9" ry="12"/>
+                    <ellipse cx="78" cy="42" rx="9" ry="12"/>
+                </svg>
+                Download PNG
+            </button>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
+    <script src="cats.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
